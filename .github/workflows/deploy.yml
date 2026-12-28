@@ -16,6 +16,30 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install mkdocs-material
+      - name: Strip message IDs
+        run: |
+          python3 - <<'EOF'
+          import re
+          from pathlib import Path
+
+          for p in Path("docs").glob("*.md"):
+              text = p.read_text(encoding="utf-8")
+              if p.name == "index.md":
+                  text = re.sub(
+                      r'!!! info "Как пользоваться ссылками вида `\[#1234\]`"\n(?:    .*\n?)*\n?',
+                      "",
+                      text,
+                  )
+              text = re.sub(r"\s*`\[#[^\]]+\]`", "", text)
+              lines = []
+              for line in text.splitlines():
+                  m = re.match(r"^(\s*)(.*)$", line)
+                  indent, body = m.group(1), m.group(2)
+                  body = re.sub(r"  +", " ", body)
+                  body = re.sub(r" ([\.,;:\)])", r"\1", body)
+                  lines.append(indent + body.rstrip())
+              p.write_text("\n".join(lines).strip() + "\n", encoding="utf-8")
+          EOF
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
