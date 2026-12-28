@@ -1,0 +1,14 @@
+/* Насыщенный оранжевый, близкий к фирменному цвету Daihatsu Wake (R71) */
+:root > * {
+  --md-primary-fg-color: #d95214;
+  --md-primary-fg-color--light: #f08246;
+  --md-primary-fg-color--dark: #b8420c;
+  --md-primary-bg-color: #ffffff;
+  --md-accent-fg-color: #b8420c;
+}
+
+/* Более светлый оттенок ссылок для читаемости в тёмной теме */
+[data-md-color-scheme="slate"] {
+  --md-typeset-a-color: #f2854d;
+  --md-accent-fg-color: #f2854d;
+}
