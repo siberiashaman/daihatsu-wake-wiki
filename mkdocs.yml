@@ -1,0 +1,51 @@
+site_name: Daihatsu Wake Wiki (LA700S / LA710S)
+site_description: База знаний по Daihatsu Wake и Toyota Pixis Mega на основе материалов профильного Telegram-чата
+
+theme:
+  name: material
+  language: ru
+  palette:
+    - scheme: default
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Тёмная тема
+    - scheme: slate
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Светлая тема
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+plugins:
+  - search:
+      lang:
+        - ru
+        - en
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - tables
+  - attr_list
+  - toc:
+      permalink: true
+
+nav:
+  - Главная: index.md
+  - ТО и расходники: to.md
+  - Двигатель и вариатор: engine_cvt.md
+  - Подвеска, тормоза и колёса: suspension.md
+  - Электрика, свет и мультимедиа: electrics.md
+  - Климат, кузов, двери и салон: body_cabin.md
